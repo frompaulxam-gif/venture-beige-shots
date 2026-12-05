@@ -30,6 +30,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 /* feed */
 .feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;overflow-anchor:none}
 .feed::-webkit-scrollbar{display:none}
+.feed.is-picking{overflow-y:hidden;scroll-snap-type:none}
 .slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
 .slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .slide video{opacity:0;transition:opacity .18s linear}
@@ -205,8 +206,8 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
   </form>
 </dialog>
 
-<script src="config.js?v=1796473196"></script>
-<script src="feedback.js?v=1796473196"></script>
+<script src="config.js?v=1796473467"></script>
+<script src="feedback.js?v=1796473467"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -214,7 +215,7 @@ const HAS_CFG=typeof CONFIG!=="undefined";const STORE_KEY=(HAS_CFG&&CONFIG.key)|
 const ICON_ON='<svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>';
 const ICON_OFF='<svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 let act=0,items=[],cats={},order=[],feedTitle="Review",slides=[],cur=-1,muted=true,syncTimer=null,syncing=false,dirty=false;
-let reviewInteracted=false;
+let reviewInteracted=false, pinnedSlide=-1;
 let state={votes:{},name:""};
 try{state={...state,...JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -367,7 +368,7 @@ const clipCache=(()=>{
     const ordered=all.slice(first).concat(all.slice(0,first)).filter(x=>x.kind!=="image");
     const byURL=new Map(ordered.map(x=>[key(x.id),x.id]));total=ordered.length;ordered.forEach(x=>queue.add(x.id));progress();
     const prefix="tiktokreview:mp4:"+new URL(".",document.baseURI).pathname+":";
-    const name=prefix+"1796473196";
+    const name=prefix+"1796473467";
     opening=(async()=>{
       try{
         disk=await caches.open(name);
@@ -443,6 +444,14 @@ function build(){
   slides=[...feed.children];
   $("#chips").innerHTML=order.filter(c=>items.some(x=>x.group===c)).map(c=>`<button class="chip" role="tab" data-cat="${esc(c)}">${esc(cats[c])}<small></small></button>`).join("");
   $("#totN").textContent=items.length;
+  for (const event of ["pointerdown", "touchstart", "wheel"]) {
+    feed.addEventListener(event, () => { pinnedSlide = -1; }, {passive:true});
+  }
+  feed.addEventListener("scroll", () => {
+    if (pinnedSlide < 0 || feed.classList.contains("is-picking")) return;
+    const top = slideTop(feed, slides[pinnedSlide]);
+    if (Math.abs(feed.scrollTop - top) > 2) feed.scrollTo({top, behavior:"instant"});
+  }, {passive:true});
   const io = new IntersectionObserver(entries => {
     const feedBounds = feed.getBoundingClientRect();
     for (const entry of entries) {
@@ -458,20 +467,25 @@ function build(){
   updateAll();
 }
 
+function slideTop(feed, slide) {
+  return feed.scrollTop + slide.getBoundingClientRect().top - feed.getBoundingClientRect().top;
+}
+
 function go(i, instant) {
   i = Math.max(0, Math.min(items.length - 1, i));
   const slide = slides[i], feed = $("#feed");
   if (!slide) return;
   reviewInteracted = true;
   const fast = instant || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Move the feed directly so focusing an overlay button cannot retarget the snap.
-  const top = feed.scrollTop + slide.getBoundingClientRect().top - feed.getBoundingClientRect().top;
+  // Ignore leftover touch momentum after a direct jump, until the next feed gesture.
+  pinnedSlide = fast ? i : -1;
+  const top = slideTop(feed, slide);
   feed.scrollTo({top, behavior:fast ? "instant" : "smooth"});
-  if (fast && Math.abs(feed.scrollTop - top) < 2) activate(i);
+  if (fast) activate(i);
 }
 
 function activate(i){
-  if(i===cur)return;cur=i;
+  if(i===cur || (pinnedSlide >= 0 && i !== pinnedSlide))return;cur=i;
   loadActiveFeedback();
   const it=items[i],slide=slides[i];
   clipCache.prioritise([it.id,items[i+1]?.id]);
@@ -534,17 +548,42 @@ function renderSheet(){const c=counts();$("#sS").textContent=c.s;$("#sK").textCo
   $("#name").addEventListener("input",e=>{state.name=e.target.value;persist();queueSync()});
   $("#syncNow").addEventListener("click",()=>sync(true));
   $("#copy").addEventListener("click",copyList);}
-function openSheet(open){
-  const sheet=$("#sheet"), opener=$("#openSheet");
-  sheet.classList.toggle("open",open);
-  $("#scrim").classList.toggle("open",open);
-  opener.setAttribute("aria-expanded",open);
-  sheet.inert=!open;
-  if(open){reviewInteracted=true;sheet.setAttribute("aria-hidden",false);renderSheet();$("#closeSheet").focus({preventScroll:true})}
-  else{pickFeedback.disconnect();if(sheet.contains(document.activeElement)||document.activeElement===document.body)opener.focus({preventScroll:true});sheet.setAttribute("aria-hidden",true)}
+function openSheet(open, destination) {
+  const sheet = $("#sheet"), opener = $("#openSheet"), feed = $("#feed");
+  if (open === sheet.classList.contains("open")) return;
+  sheet.classList.toggle("open", open);
+  $("#scrim").classList.toggle("open", open);
+  opener.setAttribute("aria-expanded", open);
+  sheet.inert = !open;
+  sheet.setAttribute("aria-hidden", !open);
+  if (open) {
+    reviewInteracted = true;
+    const position = feed.scrollTop;
+    feed.classList.add("is-picking");
+    feed.scrollTo({top:position, behavior:"instant"});
+    renderSheet();
+    $("#closeSheet").focus({preventScroll:true});
+    return;
+  }
+
+  pickFeedback.disconnect();
+  if (sheet.contains(document.activeElement) || document.activeElement === document.body) {
+    opener.focus({preventScroll:true});
+  }
+  // Finish the thumbnail jump while touch momentum and scroll snapping are stopped.
+  const index = destination ?? Math.round(feed.scrollTop / Math.max(1, feed.clientHeight));
+  go(index, true);
+  feed.classList.remove("is-picking");
 }
-$("#openSheet").onclick=()=>openSheet(true);$("#closeSheet").onclick=()=>openSheet(false);$("#scrim").onclick=()=>openSheet(false);
-$("#list").addEventListener("click",e=>{const t=e.target.closest(".th");if(!t)return;openSheet(false);go(items.findIndex(x=>x.id===t.dataset.id),true)});
+$("#openSheet").onclick = () => openSheet(true);
+$("#closeSheet").onclick = () => openSheet(false);
+$("#scrim").onclick = () => openSheet(false);
+$("#list").addEventListener("click", event => {
+  const tile = event.target.closest(".th");
+  if (!tile) return;
+  const index = items.findIndex(item => item.id === tile.dataset.id);
+  if (index >= 0) openSheet(false, index);
+});
 
 function listText(){return [feedTitle+", "+(state.name||"Paul"),...order.flatMap(cat=>{const all=items.filter(x=>x.group===cat);return ["",cats[cat]+":",...all.map(x=>`  ${({K:"KEEP  ",D:"DELETE",S:"SUPER "}[vote(x.id)])||"  -   "} ${x.id}`)]})].join("\n")}
 function copyList(){const t=listText();const fb=$("#fb");const done=()=>toast("Copied");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>{fb.hidden=false;fb.value=t;fb.select()})}else{fb.hidden=false;fb.value=t;fb.select()}}
@@ -580,7 +619,7 @@ document.addEventListener("visibilitychange", () => {
 });
 $("#soundIcon").innerHTML=ICON_OFF;$("#soundLbl").textContent="Muted";
 
-fetch("feed.json?v=1796473196",{cache:"no-store"}).then(r=>r.json()).then(async d=>{items=d.items;cats=d.groups;order=d.order;feedTitle=d.title||"Review";
+fetch("feed.json?v=1796473467",{cache:"no-store"}).then(r=>r.json()).then(async d=>{items=d.items;cats=d.groups;order=d.order;feedTitle=d.title||"Review";
   const rate=Number(d.playbackRate??1);for(const v of pool){v.defaultPlaybackRate=v.playbackRate=Number.isFinite(rate)&&rate>=0.5&&rate<=2?rate:1;v.preservesPitch=true;if("webkitPreservesPitch" in v)v.webkitPreservesPitch=true}
   document.title=feedTitle;$("#brand").innerHTML=esc(d.title||"Review")+(d.subtitle?" <span>"+esc(d.subtitle)+"</span>":"");
   if(d.ratio)document.documentElement.style.setProperty("--ar",d.ratio);
