@@ -16,6 +16,7 @@
   --font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+  --caption-bottom:70px; --rail-bottom:18px;
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -54,14 +55,31 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 .chip.done:not([aria-current="true"]){color:var(--ink)}
 
 /* caption */
-.cap{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:96px;bottom:calc(var(--sb) + 22px);z-index:4;pointer-events:none}
+.cap{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:96px;bottom:calc(var(--sb) + var(--caption-bottom));z-index:4;pointer-events:none}
 .cap .type{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
 .cap .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
 .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#000}
 .tag.m{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 
+/* Per-version feedback */
+.feedback-tools{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:96px;bottom:calc(var(--sb) + 15px);z-index:6;display:flex;gap:6px}
+.feedback-tools button{min-height:44px;display:inline-flex;align-items:center;gap:4px;padding:0 9px;white-space:nowrap;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(17,17,17,.9);color:var(--ink);font-size:12px;font-weight:650}
+.feedback-tools button:disabled{opacity:.55}
+.feedback-tools button:active{opacity:.78}
+.feedback-tools #colourBtn[aria-pressed="true"]{background:#e7edf9;color:#172136;border-color:#e7edf9}
+.feedback-tools #colourBtn[aria-pressed="false"] span{display:none}
+.note-dialog{position:fixed;inset:auto 0 var(--keyboard-offset,0px);margin:0 auto;width:min(100%,460px);max-width:none;max-height:min(var(--note-viewport,85dvh),500px);overflow:auto;padding:18px 18px calc(var(--sb) + 15px);background:#151515;color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 0 0}
+.note-dialog::backdrop{background:rgba(0,0,0,.62)}
+.note-dialog h2{margin:0;font-size:19px}
+.note-dialog p{margin:6px 0 12px;color:#c1c1c1;font-size:13px}
+.note-dialog textarea{display:block;width:100%;min-height:92px;max-height:24dvh;resize:vertical;padding:10px 12px;border-radius:10px;border:1px solid #666;background:#242424;color:var(--ink);font:16px/1.4 var(--font)}
+.note-dialog textarea:focus{outline:2px solid #bac7df;outline-offset:1px}
+.note-dialog .note-actions{display:flex;justify-content:flex-end;gap:8px}
+.note-dialog .btn{min-height:44px}
+@media (max-width:294px){:root{--rail-bottom:66px}.feedback-tools{right:14px}.cap{right:74px}}
+
 /* vote rail */
-.rail{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--sb) + 18px);z-index:6;display:flex;flex-direction:column;gap:14px;align-items:center}
+.rail{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--sb) + var(--rail-bottom));z-index:6;display:flex;flex-direction:column;gap:14px;align-items:center}
 .vb{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
 .vb .o{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);transition:transform .16s var(--ease),background .2s,border-color .2s}
 .vb:active .o{transform:scale(.88)}
@@ -75,6 +93,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 @keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
 .vb.sm .o{width:44px;height:44px}
 .vb.sm svg{width:20px;height:20px;stroke-width:2}
+@media (max-height:550px){.app{max-width:min(100vw,max(300px,calc(100dvh * var(--ar,0.5625))))}.rail{gap:6px}.vb .o{width:44px;height:44px}}
 
 /* stamp */
 .stamp{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
@@ -114,7 +133,9 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 .grp h3{margin:0 0 9px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
 .grp h3 span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;padding-bottom:10px}
-.grp[data-group="colour"] .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile-feedback{position:absolute;top:4px;left:4px;right:4px;display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-start}
+.tile-feedback span{background:#152130;color:#eff4ff;border-radius:3px;padding:1px 4px;font-size:9px;line-height:1.3;font-weight:650}
+.tile-feedback[hidden],.tile-feedback span[hidden]{display:none}
 .th{position:relative;aspect-ratio:var(--ar,0.5625);border-radius:8px;overflow:hidden;background:#222}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th i:empty{display:none}.th i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:1px 4px;border-radius:3px;background:var(--ink);color:#000;text-transform:uppercase}
@@ -152,6 +173,10 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
     <button class="vb keep" id="keepBtn" aria-pressed="false" aria-label="Keep"><span class="o"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Keep</button>
     <button class="vb del" id="delBtn" aria-pressed="false" aria-label="Delete"><span class="o"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Delete</button>
   </div>
+  <div class="feedback-tools" aria-label="Clip feedback">
+    <button id="noteBtn" type="button" aria-haspopup="dialog" disabled>Add note</button>
+    <button id="colourBtn" type="button" aria-pressed="false" disabled><span aria-hidden="true">✓</span>Colour wrong</button>
+  </div>
   <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -167,7 +192,21 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
   <div class="list" id="list"></div>
 </section>
 
-<script src="config.js?v=1796471471"></script>
+<dialog class="note-dialog" id="noteDialog" aria-labelledby="noteHeading" aria-describedby="noteShot notePrivacy">
+  <form id="noteForm">
+    <h2 id="noteHeading">Add note</h2>
+    <p id="noteShot"></p>
+    <textarea id="noteInput" aria-label="Clip note" maxlength="1200" rows="3" autofocus></textarea>
+    <p id="notePrivacy"></p>
+    <div class="note-actions">
+      <button class="btn" id="cancelNote" type="button">Cancel</button>
+      <button class="btn solid" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js?v=1796472681"></script>
+<script src="feedback.js?v=1796472681"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -180,6 +219,109 @@ try{state={...state,...JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}}catch(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const vote=id=>(state.votes[id]&&state.votes[id].v)||"";
 function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){}}
+
+const feedbackEndpoint = HAS_CFG ? CONFIG.feedbackStore : "";
+const feedback = createReviewFeedback({
+  key: STORE_KEY + ":feedback-v1",
+  endpoint: feedbackEndpoint,
+  onChange(id) {
+    if (items[cur]?.id === id) updateFeedbackControls();
+    const tile = $("#list").querySelector(`.th[data-id="${id}"]`);
+    if (tile) updateTileFeedback(tile);
+  },
+  onSync(id, field, status) {
+    if (items[cur]?.id !== id) return;
+    if (status === "retry") return toast("Saved on this device. Sync will retry.");
+    if (status === "newer") return toast("Loaded newer feedback from the link");
+    if (status === "local") return toast("Saved on this device");
+    if (field === "note") toast("Note saved");
+    else toast(feedback.get(id, field) ? "Colour flagged" : "Colour flag removed");
+  }
+});
+
+function updateFeedbackControls() {
+  const id = items[cur]?.id;
+  const note = $("#noteBtn"), colour = $("#colourBtn");
+  note.disabled = colour.disabled = !id;
+  note.textContent = id && feedback.get(id, "note") ? "Edit note" : "Add note";
+  colour.setAttribute("aria-pressed", Boolean(id && feedback.get(id, "colour")));
+}
+
+function loadActiveFeedback(force = false) {
+  updateFeedbackControls();
+  const id = items[cur]?.id;
+  if (id) void feedback.refresh(id, force);
+}
+
+function updateTileFeedback(tile) {
+  const note = Boolean(feedback.get(tile.dataset.id, "note"));
+  const colour = feedback.get(tile.dataset.id, "colour");
+  tile.querySelector(".tile-note").hidden = !note;
+  tile.querySelector(".tile-colour").hidden = !colour;
+  tile.querySelector(".tile-feedback").hidden = !note && !colour;
+  const states = [note && "Has note", colour && "Colour wrong"].filter(Boolean);
+  tile.setAttribute("aria-label", [tile.dataset.label, ...states].join(", "));
+}
+
+const pickFeedback = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    pickFeedback.unobserve(entry.target);
+    void feedback.refresh(entry.target.dataset.id);
+  }
+}, {root: $("#list"), rootMargin: "100px"});
+
+const noteDialog = $("#noteDialog"), noteInput = $("#noteInput");
+let editing = null;
+function fitNoteDialog() {
+  const viewport = window.visualViewport;
+  if (!noteDialog.open || !viewport) return;
+  noteDialog.style.setProperty("--keyboard-offset", Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + "px");
+  noteDialog.style.setProperty("--note-viewport", Math.floor(viewport.height * .9) + "px");
+}
+window.visualViewport?.addEventListener("resize", fitNoteDialog);
+window.visualViewport?.addEventListener("scroll", fitNoteDialog);
+noteInput.addEventListener("input", () => { if (editing) editing.changed = true; });
+
+$("#noteBtn").onclick = () => {
+  const item = items[cur];
+  if (!item || noteDialog.open) return;
+  const video = curVideo();
+  const note = feedback.get(item.id, "note");
+  const draft = { id: item.id, changed: false, video: video && !video.paused ? video : null };
+  editing = draft;
+  $("#noteHeading").textContent = note ? "Edit note" : "Add note";
+  $("#noteShot").textContent = [item.title || cats[item.group], item.tag, item.meta?.[0]].filter(Boolean).join(" · ");
+  $("#notePrivacy").textContent = feedbackEndpoint ? "Anyone with this review link can read and edit notes." : "Notes save in this browser.";
+  noteInput.value = note;
+  if (draft.video) draft.video.pause();
+  noteDialog.showModal();
+  fitNoteDialog();
+  noteInput.focus();
+  feedback.refresh(item.id, true).then(() => {
+    if (editing !== draft || draft.changed) return;
+    noteInput.value = feedback.get(item.id, "note");
+    $("#noteHeading").textContent = noteInput.value ? "Edit note" : "Add note";
+  });
+};
+$("#cancelNote").onclick = () => noteDialog.close();
+$("#noteForm").onsubmit = event => {
+  event.preventDefault();
+  if (!editing) return;
+  const note = noteInput.value.trim();
+  feedback.set(editing.id, "note", note);
+  noteDialog.close();
+};
+noteDialog.addEventListener("close", () => {
+  const draft = editing;
+  editing = null;
+  if (draft?.video && items[cur]?.id === draft.id) draft.video.play().catch(() => {});
+  $("#noteBtn").focus({preventScroll:true});
+});
+$("#colourBtn").onclick = () => {
+  const id = items[cur]?.id;
+  if (id) feedback.set(id, "colour", !feedback.get(id, "colour"));
+};
 
 /* two pooled video elements: one plays, one preloads the next clip */
 const pool=[0,1].map(()=>{const v=document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.muted=true;v.loop=true;v.preload="auto";v.disableRemotePlayback=true;return v});
@@ -221,7 +363,7 @@ const clipCache=(()=>{
     const ordered=all.slice(first).concat(all.slice(0,first)).filter(x=>x.kind!=="image");
     const byURL=new Map(ordered.map(x=>[key(x.id),x.id]));total=ordered.length;ordered.forEach(x=>queue.add(x.id));progress();
     const prefix="tiktokreview:mp4:"+new URL(".",document.baseURI).pathname+":";
-    const name=prefix+"1796471471";
+    const name=prefix+"1796472681";
     opening=(async()=>{
       try{
         disk=await caches.open(name);
@@ -308,6 +450,7 @@ function go(i,instant){i=Math.max(0,Math.min(items.length-1,i));slides[i].scroll
 
 function activate(i){
   if(i===cur)return;cur=i;
+  loadActiveFeedback();
   const it=items[i],slide=slides[i];
   clipCache.prioritise([it.id,items[i+1]?.id]);
   if(it.kind==="image"){pool.forEach(p=>{p.pause();p.classList.remove("on")});const nx=items[i+1];if(nx&&nx.kind!=="image"){const o=pool[1-act];bindClip(o,nx.id,false)}
@@ -357,10 +500,15 @@ function updateAll(){const c=counts();$("#doneN").textContent=c.k+c.d;$("#barFil
 
 function renderSheet(){const c=counts();$("#sS").textContent=c.s;$("#sK").textContent=c.k-c.s;$("#sD").textContent=c.d;$("#sU").textContent=c.u;
   $("#list").innerHTML=order.filter(cat=>items.some(x=>x.group===cat)).map(cat=>{const all=items.filter(x=>x.group===cat),kept=all.filter(x=>/[KS]/.test(vote(x.id))).length,sup=all.filter(x=>vote(x.id)==="S").length;
-    return `<div class="grp" data-group="${esc(cat)}"><h3>${esc(cats[cat])}<span>${sup?"★ "+sup+" · ":""}${kept} kept of ${all.length}</span></h3><div class="thumbs">${all.map(x=>{const v=vote(x.id);return `<button class="th ${({K:"k",D:"d",S:"s"}[v])||"u"}" data-id="${esc(x.id)}" aria-label="${esc([x.title||cats[cat],...(x.meta||[]),x.tag].filter(Boolean).join(", "))}"><img src="thumbs/${esc(x.id)}.jpg" alt="" loading="lazy"><i>${esc(x.short||"")}${({K:" ✓",D:" ✕",S:" ★"}[v])||""}</i></button>`}).join("")}</div></div>`}).join("")+
+    return `<div class="grp" data-group="${esc(cat)}"><h3>${esc(cats[cat])}<span>${sup?"★ "+sup+" · ":""}${kept} kept of ${all.length}</span></h3><div class="thumbs">${all.map(x=>{const v=vote(x.id);return `<button class="th ${({K:"k",D:"d",S:"s"}[v])||"u"}" data-id="${esc(x.id)}" data-label="${esc([x.title||cats[cat],...(x.meta||[]),x.tag].filter(Boolean).join(", "))}"><img src="thumbs/${esc(x.id)}.jpg" alt="" loading="lazy"><span class="tile-feedback" aria-hidden="true" hidden><span class="tile-note" hidden>Note</span><span class="tile-colour" hidden>Colour</span></span><i>${esc(x.short||"")}${({K:" ✓",D:" ✕",S:" ★"}[v])||""}</i></button>`}).join("")}</div></div>`}).join("")+
   `<div class="row"><input class="name" id="name" placeholder="Your name (optional)" aria-label="Your name" value="${esc(state.name||"")}"><button class="btn solid" id="syncNow">Save now</button><button class="btn" id="copy">Copy list</button></div>
    <textarea class="fallback" id="fb" hidden readonly aria-label="Your picks as text"></textarea>
    <p class="help">Tap Superlike, Keep or Delete and it moves on. Super is for your favourites: it also counts as a keep. Tap the same button again to clear it. Scroll back any time to change a vote. Votes save to this link automatically.<br>On a laptop: <kbd>↑</kbd> <kbd>↓</kbd> move, <kbd>S</kbd> super, <kbd>K</kbd> keep, <kbd>D</kbd> delete, <kbd>Space</kbd> pause, <kbd>M</kbd> sound.</p>`;
+  pickFeedback.disconnect();
+  for (const tile of $("#list").querySelectorAll(".th")) {
+    updateTileFeedback(tile);
+    pickFeedback.observe(tile);
+  }
   $("#name").addEventListener("input",e=>{state.name=e.target.value;persist();queueSync()});
   $("#syncNow").addEventListener("click",()=>sync(true));
   $("#copy").addEventListener("click",copyList);}
@@ -371,7 +519,7 @@ function openSheet(open){
   opener.setAttribute("aria-expanded",open);
   sheet.inert=!open;
   if(open){sheet.setAttribute("aria-hidden",false);renderSheet();$("#closeSheet").focus()}
-  else{if(sheet.contains(document.activeElement)||document.activeElement===document.body)opener.focus();sheet.setAttribute("aria-hidden",true)}
+  else{pickFeedback.disconnect();if(sheet.contains(document.activeElement)||document.activeElement===document.body)opener.focus();sheet.setAttribute("aria-hidden",true)}
 }
 $("#openSheet").onclick=()=>openSheet(true);$("#closeSheet").onclick=()=>openSheet(false);$("#scrim").onclick=()=>openSheet(false);
 $("#list").addEventListener("click",e=>{const t=e.target.closest(".th");if(!t)return;openSheet(false);go(items.findIndex(x=>x.id===t.dataset.id),true)});
@@ -394,13 +542,23 @@ async function sync(manual){if(!HAS_CFG||!CONFIG.store){setSync("","Saved on thi
   finally{syncing=false}}
 
 $("#supBtn").onclick=()=>cast("S");$("#keepBtn").onclick=()=>cast("K");$("#delBtn").onclick=()=>cast("D");$("#soundBtn").onclick=()=>setMuted(!muted);
-document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if($("#sheet").classList.contains("open")){if(k==="escape")openSheet(false);return}if(e.target.matches("input,textarea")||(k===" "&&e.target.matches("button")))return;
+document.addEventListener("keydown",e=>{if(noteDialog.open)return;const k=e.key.toLowerCase();if($("#sheet").classList.contains("open")){if(k==="escape")openSheet(false);return}if(e.target.matches("input,textarea")||(k===" "&&e.target.matches("button")))return;
   if(k==="arrowdown"||k==="j"){e.preventDefault();go(cur+1)}else if(k==="arrowup"){e.preventDefault();go(cur-1)}
   else if(k==="s")cast("S");else if(k==="k")cast("K");else if(k==="d"||k==="backspace")cast("D");else if(k===" "){e.preventDefault();togglePlay()}else if(k==="m")setMuted(!muted);else if(k==="escape")openSheet(false)});
-document.addEventListener("visibilitychange",()=>{const v=curVideo();if(!v||cur<0)return;if(document.hidden)v.pause();else if(!slides[cur].querySelector(".paused.show"))v.play().catch(()=>{});if(document.hidden&&dirty)sync(false)});
+document.addEventListener("visibilitychange", () => {
+  const video = curVideo();
+  if (document.hidden) {
+    if (video) video.pause();
+    if (dirty) sync(false);
+    return;
+  }
+  feedback.flush();
+  loadActiveFeedback(true);
+  if (video && !noteDialog.open && !slides[cur].querySelector(".paused.show")) video.play().catch(() => {});
+});
 $("#soundIcon").innerHTML=ICON_OFF;$("#soundLbl").textContent="Muted";
 
-fetch("feed.json?v=1796471471",{cache:"no-store"}).then(r=>r.json()).then(async d=>{items=d.items;cats=d.groups;order=d.order;feedTitle=d.title||"Review";
+fetch("feed.json?v=1796472681",{cache:"no-store"}).then(r=>r.json()).then(async d=>{items=d.items;cats=d.groups;order=d.order;feedTitle=d.title||"Review";
   const rate=Number(d.playbackRate??1);for(const v of pool){v.defaultPlaybackRate=v.playbackRate=Number.isFinite(rate)&&rate>=0.5&&rate<=2?rate:1;v.preservesPitch=true;if("webkitPreservesPitch" in v)v.webkitPreservesPitch=true}
   document.title=feedTitle;$("#brand").innerHTML=esc(d.title||"Review")+(d.subtitle?" <span>"+esc(d.subtitle)+"</span>":"");
   if(d.ratio)document.documentElement.style.setProperty("--ar",d.ratio);

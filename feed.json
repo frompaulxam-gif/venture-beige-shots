@@ -4,7 +4,7 @@
  "ratio": "0.5625",
  "groups": {
   "native": "New Dreamina",
-  "colour": "Colour pairs",
+  "colour": "Colour fixes",
   "cullinan": "Grey Cullinan",
   "garage": "Garage walk",
   "doors": "Car door",
@@ -192,32 +192,13 @@
   },
   {
    "title": "Shirt logo and folded paper",
-   "tag": "Before",
-   "tagAlt": true,
-   "meta": [
-    "Shot 21",
-    "Archived black Rover",
-    "Original Dreamina"
-   ],
-   "short": "21 Before",
-   "id": "beige-21",
-   "group": "colour",
-   "kind": "video",
-   "dur": 4.25,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Shirt logo and folded paper",
-   "tag": "After",
+   "tag": "Local grade",
    "tagAlt": false,
    "meta": [
     "Shot 21",
-    "Archived black Rover",
-    "Local colour grade"
+    "Archived black Rover"
    ],
-   "short": "21 After",
+   "short": "21",
    "id": "beige-21-local-grade-v1",
    "group": "colour",
    "kind": "video",
@@ -228,30 +209,12 @@
   },
   {
    "title": "Venture bag on the bonnet",
-   "tag": "Before",
-   "tagAlt": true,
-   "meta": [
-    "Shot 02",
-    "Original Dreamina"
-   ],
-   "short": "02 Before",
-   "id": "beige-02",
-   "group": "colour",
-   "kind": "video",
-   "dur": 5.0,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Venture bag on the bonnet",
-   "tag": "After",
+   "tag": "Local grade",
    "tagAlt": false,
    "meta": [
-    "Shot 02",
-    "Local colour grade"
+    "Shot 02"
    ],
-   "short": "02 After",
+   "short": "02",
    "id": "beige-02-local-grade-v1",
    "group": "colour",
    "kind": "video",
@@ -262,30 +225,12 @@
   },
   {
    "title": "Bag by the boot",
-   "tag": "Before \u00b7 V1",
-   "tagAlt": true,
-   "meta": [
-    "Shot 09 \u00b7 V1",
-    "Original Dreamina"
-   ],
-   "short": "09 Before",
-   "id": "beige-09-v1",
-   "group": "colour",
-   "kind": "video",
-   "dur": 4.46,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Bag by the boot",
-   "tag": "After \u00b7 V1",
+   "tag": "Local grade \u00b7 V1",
    "tagAlt": false,
    "meta": [
-    "Shot 09 \u00b7 V1",
-    "Local colour grade"
+    "Shot 09 \u00b7 V1"
    ],
-   "short": "09 After",
+   "short": "09 V1",
    "id": "beige-09-v1-local-grade-v1",
    "group": "colour",
    "kind": "video",
@@ -296,32 +241,13 @@
   },
   {
    "title": "Turn towards the open hatch",
-   "tag": "Before",
-   "tagAlt": true,
-   "meta": [
-    "Shot 18",
-    "Archived black Rover",
-    "Original Dreamina"
-   ],
-   "short": "18 Before",
-   "id": "beige-18",
-   "group": "colour",
-   "kind": "video",
-   "dur": 4.25,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Turn towards the open hatch",
-   "tag": "After",
+   "tag": "Local grade",
    "tagAlt": false,
    "meta": [
     "Shot 18",
-    "Archived black Rover",
-    "Local colour grade"
+    "Archived black Rover"
    ],
-   "short": "18 After",
+   "short": "18",
    "id": "beige-18-local-grade-v1",
    "group": "colour",
    "kind": "video",
@@ -332,30 +258,12 @@
   },
   {
    "title": "Shirt adjustment between the doors",
-   "tag": "Before",
-   "tagAlt": true,
-   "meta": [
-    "Shot 06",
-    "Original Dreamina"
-   ],
-   "short": "06 Before",
-   "id": "beige-06",
-   "group": "colour",
-   "kind": "video",
-   "dur": 4.5,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Shirt adjustment between the doors",
-   "tag": "After",
+   "tag": "Local grade",
    "tagAlt": false,
    "meta": [
-    "Shot 06",
-    "Local colour grade"
+    "Shot 06"
    ],
-   "short": "06 After",
+   "short": "06",
    "id": "beige-06-local-grade-v1",
    "group": "colour",
    "kind": "video",
@@ -366,30 +274,12 @@
   },
   {
    "title": "Full outfit at the open door",
-   "tag": "Before",
-   "tagAlt": true,
-   "meta": [
-    "Shot 03",
-    "Original Dreamina"
-   ],
-   "short": "03 Before",
-   "id": "beige-03",
-   "group": "colour",
-   "kind": "video",
-   "dur": 5.0,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Full outfit at the open door",
-   "tag": "After",
+   "tag": "Local grade",
    "tagAlt": false,
    "meta": [
-    "Shot 03",
-    "Local colour grade"
+    "Shot 03"
    ],
-   "short": "03 After",
+   "short": "03",
    "id": "beige-03-local-grade-v1",
    "group": "colour",
    "kind": "video",

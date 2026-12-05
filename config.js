@@ -1,1 +1,1 @@
-const CONFIG={"store": "https://textdb.dev/api/data/venture-beige-shots-4c5d1e8713c97eb3ffba", "key": "tiktokreview:venture-beige-shots"};
+const CONFIG={"store": "https://textdb.dev/api/data/venture-beige-shots-4c5d1e8713c97eb3ffba", "key": "tiktokreview:venture-beige-shots", "feedbackStore": "https://textdb.dev/api/data/review-feedback-43e02b948ce59fc91db1e7e7"};
