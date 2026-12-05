@@ -5,15 +5,11 @@
  "groups": {
   "doors": "Car door",
   "hatch": "Hatch action",
-  "solo": "Her solo",
-  "shirt": "Shirt details",
   "rover": "Car & bag details"
  },
  "order": [
   "doors",
   "hatch",
-  "solo",
-  "shirt",
   "rover"
  ],
  "items": [
@@ -115,118 +111,6 @@
    "group": "hatch",
    "kind": "video",
    "dur": 7.5,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Bag at the open hatch",
-   "meta": [
-    "Shot 15"
-   ],
-   "short": "15",
-   "id": "beige-15",
-   "group": "hatch",
-   "kind": "video",
-   "dur": 4.25,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Turn towards the open hatch",
-   "meta": [
-    "Shot 18"
-   ],
-   "short": "18",
-   "id": "beige-18",
-   "group": "hatch",
-   "kind": "video",
-   "dur": 4.25,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Full fit in side light",
-   "meta": [
-    "Shot 14"
-   ],
-   "short": "14",
-   "id": "beige-14",
-   "group": "solo",
-   "kind": "video",
-   "dur": 4.17,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Hair adjustment by the rear wheel",
-   "meta": [
-    "Shot 16"
-   ],
-   "short": "16",
-   "id": "beige-16",
-   "group": "solo",
-   "kind": "video",
-   "dur": 4.25,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Open shirt in profile",
-   "meta": [
-    "Shot 20"
-   ],
-   "short": "20",
-   "id": "beige-20",
-   "group": "solo",
-   "kind": "video",
-   "dur": 4.33,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Full outfit by the Rover",
-   "meta": [
-    "Shot 23"
-   ],
-   "short": "23",
-   "id": "beige-23",
-   "group": "solo",
-   "kind": "video",
-   "dur": 4.17,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Shirt logo and folded paper",
-   "meta": [
-    "Shot 21"
-   ],
-   "short": "21",
-   "id": "beige-21",
-   "group": "shirt",
-   "kind": "video",
-   "dur": 4.25,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Rover rear-quarter pullback",
-   "meta": [
-    "Shot 22"
-   ],
-   "short": "22",
-   "id": "beige-22",
-   "group": "rover",
-   "kind": "video",
-   "dur": 4.83,
    "audio": false,
    "w": 1080,
    "h": 1920
