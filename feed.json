@@ -7,7 +7,7 @@
   "hatch": "Hatch action",
   "solo": "Her solo",
   "shirt": "Shirt details",
-  "rover": "Rover detail"
+  "rover": "Car & bag details"
  },
  "order": [
   "doors",
@@ -38,6 +38,34 @@
    ],
    "short": "08",
    "id": "beige-08",
+   "group": "doors",
+   "kind": "video",
+   "dur": 4.5,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Full outfit at the open door",
+   "meta": [
+    "Shot 03"
+   ],
+   "short": "03",
+   "id": "beige-03",
+   "group": "doors",
+   "kind": "video",
+   "dur": 5.0,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt adjustment between the doors",
+   "meta": [
+    "Shot 06"
+   ],
+   "short": "06",
+   "id": "beige-06",
    "group": "doors",
    "kind": "video",
    "dur": 4.5,
@@ -199,6 +227,20 @@
    "group": "rover",
    "kind": "video",
    "dur": 4.83,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Venture bag on the bonnet",
+   "meta": [
+    "Shot 02"
+   ],
+   "short": "02",
+   "id": "beige-02",
+   "group": "rover",
+   "kind": "video",
+   "dur": 5.0,
    "audio": false,
    "w": 1080,
    "h": 1920
