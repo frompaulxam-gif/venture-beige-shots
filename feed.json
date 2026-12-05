@@ -3,6 +3,7 @@
  "subtitle": "Beige shots",
  "ratio": "0.5625",
  "groups": {
+  "newest": "Newest",
   "native": "New Dreamina",
   "colour": "Colour fixes",
   "cullinan": "Grey Cullinan",
@@ -13,6 +14,7 @@
   "archive": "Rover archive"
  },
  "order": [
+  "newest",
   "native",
   "colour",
   "cullinan",
@@ -23,6 +25,132 @@
   "archive"
  ],
  "items": [
+  {
+   "title": "Side-on garage walk",
+   "tag": "Dreamina G23 \u00b7 V2",
+   "tagAlt": true,
+   "meta": [
+    "Shot 25",
+    "Garage walk",
+    "QC flag \u00b7 Wall covers garage on return pan"
+   ],
+   "short": "25 !",
+   "id": "beige-25-g23-v2",
+   "group": "newest",
+   "kind": "video",
+   "dur": 6.21,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Bag walk towards the boot",
+   "tag": "Dreamina G22 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 35",
+    "Grey Cullinan",
+    "QC note \u00b7 New bodywork reflections"
+   ],
+   "short": "35",
+   "id": "beige-35-cullinan-g22-v1",
+   "group": "newest",
+   "kind": "video",
+   "dur": 4.46,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Boot opening and hand reach",
+   "tag": "Dreamina G22 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 36",
+    "Grey Cullinan",
+    "QC note \u00b7 White reflections on the rear panel"
+   ],
+   "short": "36",
+   "id": "beige-36-cullinan-g22-v1",
+   "group": "newest",
+   "kind": "video",
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Bag walk away as the hatch lowers",
+   "tag": "Dreamina G22 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 37",
+    "Grey Cullinan",
+    "QC note \u00b7 Reflections and changed expression"
+   ],
+   "short": "37",
+   "id": "beige-37-cullinan-g22-v1",
+   "group": "newest",
+   "kind": "video",
+   "dur": 4.29,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Sunglasses at the open door",
+   "tag": "Dreamina G21 \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 29",
+    "Grey Cullinan",
+    "QC flag \u00b7 Background jumps to a yellow wall"
+   ],
+   "short": "29 !",
+   "id": "beige-29-cullinan-g21-v1",
+   "group": "newest",
+   "kind": "video",
+   "dur": 4.21,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt adjustment in the doorway",
+   "tag": "Dreamina G21 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 30",
+    "Grey Cullinan",
+    "QC note \u00b7 Warmer upper stone"
+   ],
+   "short": "30",
+   "id": "beige-30-cullinan-g21-v1",
+   "group": "newest",
+   "kind": "video",
+   "dur": 4.29,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Boot opening with the black bag",
+   "tag": "Dreamina G21 \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 31",
+    "Grey Cullinan",
+    "QC flag \u00b7 Yellow wall"
+   ],
+   "short": "31 !",
+   "id": "beige-31-cullinan-g21-v1",
+   "group": "newest",
+   "kind": "video",
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
   {
    "title": "Shirt and front wheel",
    "tag": "Dreamina G10 \u00b7 V1",
