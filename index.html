@@ -28,7 +28,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radi
 @media (min-width:700px){.app{box-shadow:0 0 0 1px var(--faint)}}
 
 /* feed */
-.feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;overflow-anchor:none}
 .feed::-webkit-scrollbar{display:none}
 .slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
 .slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
@@ -205,8 +205,8 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
   </form>
 </dialog>
 
-<script src="config.js?v=1796472681"></script>
-<script src="feedback.js?v=1796472681"></script>
+<script src="config.js?v=1796473196"></script>
+<script src="feedback.js?v=1796473196"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -214,6 +214,7 @@ const HAS_CFG=typeof CONFIG!=="undefined";const STORE_KEY=(HAS_CFG&&CONFIG.key)|
 const ICON_ON='<svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>';
 const ICON_OFF='<svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 let act=0,items=[],cats={},order=[],feedTitle="Review",slides=[],cur=-1,muted=true,syncTimer=null,syncing=false,dirty=false;
+let reviewInteracted=false;
 let state={votes:{},name:""};
 try{state={...state,...JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -286,6 +287,7 @@ noteInput.addEventListener("input", () => { if (editing) editing.changed = true;
 $("#noteBtn").onclick = () => {
   const item = items[cur];
   if (!item || noteDialog.open) return;
+  reviewInteracted = true;
   const video = curVideo();
   const note = feedback.get(item.id, "note");
   const draft = { id: item.id, changed: false, video: video && !video.paused ? video : null };
@@ -320,7 +322,9 @@ noteDialog.addEventListener("close", () => {
 });
 $("#colourBtn").onclick = () => {
   const id = items[cur]?.id;
-  if (id) feedback.set(id, "colour", !feedback.get(id, "colour"));
+  if (!id) return;
+  reviewInteracted = true;
+  feedback.set(id, "colour", !feedback.get(id, "colour"));
 };
 
 /* two pooled video elements: one plays, one preloads the next clip */
@@ -363,7 +367,7 @@ const clipCache=(()=>{
     const ordered=all.slice(first).concat(all.slice(0,first)).filter(x=>x.kind!=="image");
     const byURL=new Map(ordered.map(x=>[key(x.id),x.id]));total=ordered.length;ordered.forEach(x=>queue.add(x.id));progress();
     const prefix="tiktokreview:mp4:"+new URL(".",document.baseURI).pathname+":";
-    const name=prefix+"1796472681";
+    const name=prefix+"1796473196";
     opening=(async()=>{
       try{
         disk=await caches.open(name);
@@ -439,14 +443,32 @@ function build(){
   slides=[...feed.children];
   $("#chips").innerHTML=order.filter(c=>items.some(x=>x.group===c)).map(c=>`<button class="chip" role="tab" data-cat="${esc(c)}">${esc(cats[c])}<small></small></button>`).join("");
   $("#totN").textContent=items.length;
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)activate(+e.target.dataset.i)})},{root:feed,threshold:[.6]});
+  const io = new IntersectionObserver(entries => {
+    const feedBounds = feed.getBoundingClientRect();
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const slideBounds = entry.target.getBoundingClientRect();
+      const overlap = Math.min(feedBounds.bottom, slideBounds.bottom) - Math.max(feedBounds.top, slideBounds.top);
+      if (overlap > slideBounds.height * .6) activate(Number(entry.target.dataset.i));
+    }
+  }, {root:feed, threshold:[.6]});
   slides.forEach(s=>io.observe(s));
   feed.addEventListener("click",e=>{if(e.target.closest(".slide"))togglePlay()});
   $("#chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const i=items.findIndex(x=>x.group===c.dataset.cat);go(i,true)});
   updateAll();
 }
 
-function go(i,instant){i=Math.max(0,Math.min(items.length-1,i));slides[i].scrollIntoView({behavior:instant||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}
+function go(i, instant) {
+  i = Math.max(0, Math.min(items.length - 1, i));
+  const slide = slides[i], feed = $("#feed");
+  if (!slide) return;
+  reviewInteracted = true;
+  const fast = instant || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Move the feed directly so focusing an overlay button cannot retarget the snap.
+  const top = feed.scrollTop + slide.getBoundingClientRect().top - feed.getBoundingClientRect().top;
+  feed.scrollTo({top, behavior:fast ? "instant" : "smooth"});
+  if (fast && Math.abs(feed.scrollTop - top) < 2) activate(i);
+}
 
 function activate(i){
   if(i===cur)return;cur=i;
@@ -518,8 +540,8 @@ function openSheet(open){
   $("#scrim").classList.toggle("open",open);
   opener.setAttribute("aria-expanded",open);
   sheet.inert=!open;
-  if(open){sheet.setAttribute("aria-hidden",false);renderSheet();$("#closeSheet").focus()}
-  else{pickFeedback.disconnect();if(sheet.contains(document.activeElement)||document.activeElement===document.body)opener.focus();sheet.setAttribute("aria-hidden",true)}
+  if(open){reviewInteracted=true;sheet.setAttribute("aria-hidden",false);renderSheet();$("#closeSheet").focus({preventScroll:true})}
+  else{pickFeedback.disconnect();if(sheet.contains(document.activeElement)||document.activeElement===document.body)opener.focus({preventScroll:true});sheet.setAttribute("aria-hidden",true)}
 }
 $("#openSheet").onclick=()=>openSheet(true);$("#closeSheet").onclick=()=>openSheet(false);$("#scrim").onclick=()=>openSheet(false);
 $("#list").addEventListener("click",e=>{const t=e.target.closest(".th");if(!t)return;openSheet(false);go(items.findIndex(x=>x.id===t.dataset.id),true)});
@@ -558,14 +580,18 @@ document.addEventListener("visibilitychange", () => {
 });
 $("#soundIcon").innerHTML=ICON_OFF;$("#soundLbl").textContent="Muted";
 
-fetch("feed.json?v=1796472681",{cache:"no-store"}).then(r=>r.json()).then(async d=>{items=d.items;cats=d.groups;order=d.order;feedTitle=d.title||"Review";
+fetch("feed.json?v=1796473196",{cache:"no-store"}).then(r=>r.json()).then(async d=>{items=d.items;cats=d.groups;order=d.order;feedTitle=d.title||"Review";
   const rate=Number(d.playbackRate??1);for(const v of pool){v.defaultPlaybackRate=v.playbackRate=Number.isFinite(rate)&&rate>=0.5&&rate<=2?rate:1;v.preservesPitch=true;if("webkitPreservesPitch" in v)v.webkitPreservesPitch=true}
   document.title=feedTitle;$("#brand").innerHTML=esc(d.title||"Review")+(d.subtitle?" <span>"+esc(d.subtitle)+"</span>":"");
   if(d.ratio)document.documentElement.style.setProperty("--ar",d.ratio);
   clipCache.start(items,Math.max(0,items.findIndex(x=>!vote(x.id))));build();
   if(!HAS_CFG||!CONFIG.store)setSync("","Saved on this device only. Use Copy list to send your picks.");
   else try{const remote=await readRemote();if(remote&&merge(remote)){persist();updateAll()}setSync("ok","Saved to the link")}catch(e){setSync("err","Offline. Votes keep on this device.")}
-  const first=items.findIndex(x=>!vote(x.id));if(first>0){go(first,true);toast("Picked up where you left off")}else activate(0);
+  if (!reviewInteracted && cur <= 0) {
+    const first=items.findIndex(x=>!vote(x.id));
+    if(first>0){go(first,true);toast("Picked up where you left off")}
+    else if(cur<0) activate(0);
+  }
 }).catch(()=>{$("#feed").innerHTML='<p style="padding:40vh 24px 0;text-align:center">The feed did not load. Refresh to try again.</p>'});
 </script>
 </body>
