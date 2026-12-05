@@ -3,18 +3,517 @@
  "subtitle": "Beige shots",
  "ratio": "0.5625",
  "groups": {
+  "native": "New Dreamina",
+  "colour": "Colour pairs",
+  "cullinan": "Grey Cullinan",
+  "garage": "Garage walk",
   "doors": "Car door",
   "hatch": "Hatch action",
-  "solo": "Her solo",
-  "rover": "Car & bag details"
+  "solo": "Kept Rover",
+  "archive": "Rover archive"
  },
  "order": [
+  "native",
+  "colour",
+  "cullinan",
+  "garage",
   "doors",
   "hatch",
   "solo",
-  "rover"
+  "archive"
  ],
  "items": [
+  {
+   "title": "Shirt and front wheel",
+   "tag": "Dreamina G10 \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 11",
+    "QC flag \u00b7 Colour and house"
+   ],
+   "short": "11 !",
+   "id": "beige-11-g10-v1",
+   "group": "native",
+   "kind": "video",
+   "dur": 5.96,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt adjustment between the doors",
+   "tag": "Dreamina G11 \u00b7 V2",
+   "tagAlt": false,
+   "meta": [
+    "Shot 06"
+   ],
+   "short": "06",
+   "id": "beige-06-g11-v2",
+   "group": "native",
+   "kind": "video",
+   "dur": 4.5,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt and front wheel",
+   "tag": "Dreamina G12 \u00b7 V2",
+   "tagAlt": true,
+   "meta": [
+    "Shot 11",
+    "QC flag \u00b7 Shoes cropped"
+   ],
+   "short": "11 !",
+   "id": "beige-11-g12-v2",
+   "group": "native",
+   "kind": "video",
+   "dur": 6.0,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Venture bag on the bonnet",
+   "tag": "Dreamina G13 \u00b7 V2",
+   "tagAlt": false,
+   "meta": [
+    "Shot 02",
+    "QC note \u00b7 Reflection change"
+   ],
+   "short": "02",
+   "id": "beige-02-g13-v2",
+   "group": "native",
+   "kind": "video",
+   "dur": 4.96,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Full outfit at the open door",
+   "tag": "Dreamina G13 \u00b7 V2",
+   "tagAlt": false,
+   "meta": [
+    "Shot 03"
+   ],
+   "short": "03",
+   "id": "beige-03-g13-v2",
+   "group": "native",
+   "kind": "video",
+   "dur": 5.04,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Cullinan rear quarter",
+   "tag": "Dreamina G14 \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 04",
+    "QC flag \u00b7 Paint and trim lighting"
+   ],
+   "short": "04 !",
+   "id": "beige-04-g14-v1",
+   "group": "native",
+   "kind": "video",
+   "dur": 4.96,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Two models beside the Cullinan",
+   "tag": "Dreamina G14 \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 12",
+    "QC flag \u00b7 Shoes cropped"
+   ],
+   "short": "12 !",
+   "id": "beige-12-g14-v1",
+   "group": "native",
+   "kind": "video",
+   "dur": 5.33,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Full fit beside the grille",
+   "tag": "Dreamina G14 \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 07",
+    "QC flag \u00b7 Pullback crop"
+   ],
+   "short": "07 !",
+   "id": "beige-07-g14-v1",
+   "group": "native",
+   "kind": "video",
+   "dur": 4.54,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Full outfit at the rear hatch",
+   "tag": "Dreamina G15 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 05"
+   ],
+   "short": "05",
+   "id": "beige-05-g15-v1",
+   "group": "native",
+   "kind": "video",
+   "dur": 4.5,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Boot opening and bag placement",
+   "tag": "Dreamina G15 \u00b7 V2",
+   "tagAlt": false,
+   "meta": [
+    "Shot 10",
+    "QC note \u00b7 Reflection change"
+   ],
+   "short": "10",
+   "id": "beige-10-g15-v2",
+   "group": "native",
+   "kind": "video",
+   "dur": 7.5,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt logo and folded paper",
+   "tag": "Before",
+   "tagAlt": true,
+   "meta": [
+    "Shot 21",
+    "Archived black Rover",
+    "Original Dreamina"
+   ],
+   "short": "21 Before",
+   "id": "beige-21",
+   "group": "colour",
+   "kind": "video",
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt logo and folded paper",
+   "tag": "After",
+   "tagAlt": false,
+   "meta": [
+    "Shot 21",
+    "Archived black Rover",
+    "Local colour grade"
+   ],
+   "short": "21 After",
+   "id": "beige-21-local-grade-v1",
+   "group": "colour",
+   "kind": "video",
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Venture bag on the bonnet",
+   "tag": "Before",
+   "tagAlt": true,
+   "meta": [
+    "Shot 02",
+    "Original Dreamina"
+   ],
+   "short": "02 Before",
+   "id": "beige-02",
+   "group": "colour",
+   "kind": "video",
+   "dur": 5.0,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Venture bag on the bonnet",
+   "tag": "After",
+   "tagAlt": false,
+   "meta": [
+    "Shot 02",
+    "Local colour grade"
+   ],
+   "short": "02 After",
+   "id": "beige-02-local-grade-v1",
+   "group": "colour",
+   "kind": "video",
+   "dur": 5.0,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Bag by the boot",
+   "tag": "Before \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 09 \u00b7 V1",
+    "Original Dreamina"
+   ],
+   "short": "09 Before",
+   "id": "beige-09-v1",
+   "group": "colour",
+   "kind": "video",
+   "dur": 4.46,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Bag by the boot",
+   "tag": "After \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 09 \u00b7 V1",
+    "Local colour grade"
+   ],
+   "short": "09 After",
+   "id": "beige-09-v1-local-grade-v1",
+   "group": "colour",
+   "kind": "video",
+   "dur": 4.46,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Turn towards the open hatch",
+   "tag": "Before",
+   "tagAlt": true,
+   "meta": [
+    "Shot 18",
+    "Archived black Rover",
+    "Original Dreamina"
+   ],
+   "short": "18 Before",
+   "id": "beige-18",
+   "group": "colour",
+   "kind": "video",
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Turn towards the open hatch",
+   "tag": "After",
+   "tagAlt": false,
+   "meta": [
+    "Shot 18",
+    "Archived black Rover",
+    "Local colour grade"
+   ],
+   "short": "18 After",
+   "id": "beige-18-local-grade-v1",
+   "group": "colour",
+   "kind": "video",
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt adjustment between the doors",
+   "tag": "Before",
+   "tagAlt": true,
+   "meta": [
+    "Shot 06",
+    "Original Dreamina"
+   ],
+   "short": "06 Before",
+   "id": "beige-06",
+   "group": "colour",
+   "kind": "video",
+   "dur": 4.5,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt adjustment between the doors",
+   "tag": "After",
+   "tagAlt": false,
+   "meta": [
+    "Shot 06",
+    "Local colour grade"
+   ],
+   "short": "06 After",
+   "id": "beige-06-local-grade-v1",
+   "group": "colour",
+   "kind": "video",
+   "dur": 4.5,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Full outfit at the open door",
+   "tag": "Before",
+   "tagAlt": true,
+   "meta": [
+    "Shot 03",
+    "Original Dreamina"
+   ],
+   "short": "03 Before",
+   "id": "beige-03",
+   "group": "colour",
+   "kind": "video",
+   "dur": 5.0,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Full outfit at the open door",
+   "tag": "After",
+   "tagAlt": false,
+   "meta": [
+    "Shot 03",
+    "Local colour grade"
+   ],
+   "short": "03 After",
+   "id": "beige-03-local-grade-v1",
+   "group": "colour",
+   "kind": "video",
+   "dur": 5.0,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Overhead shirt detail at the door",
+   "tag": "Dreamina G17 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 26"
+   ],
+   "short": "26",
+   "id": "beige-26-cullinan-g17-v1",
+   "group": "cullinan",
+   "kind": "video",
+   "dur": 4.21,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Driver and Venture bag",
+   "tag": "Dreamina G17 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 27"
+   ],
+   "short": "27",
+   "id": "beige-27-cullinan-g17-v1",
+   "group": "cullinan",
+   "kind": "video",
+   "dur": 4.29,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Full outfit at the front grille",
+   "tag": "Dreamina G17 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 28",
+    "QC note \u00b7 Reflection change"
+   ],
+   "short": "28",
+   "id": "beige-28-cullinan-g17-v1",
+   "group": "cullinan",
+   "kind": "video",
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Bag and shirt at the rear quarter",
+   "tag": "Dreamina G19 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 32",
+    "QC note \u00b7 Reflection change"
+   ],
+   "short": "32",
+   "id": "beige-32-cullinan-g19-v1",
+   "group": "cullinan",
+   "kind": "video",
+   "dur": 4.21,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Shirt adjustment beneath the hatch",
+   "tag": "Dreamina G19 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 33"
+   ],
+   "short": "33",
+   "id": "beige-33-cullinan-g19-v1",
+   "group": "cullinan",
+   "kind": "video",
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Two models at the silver grille",
+   "tag": "Dreamina G19 \u00b7 V1",
+   "tagAlt": false,
+   "meta": [
+    "Shot 34",
+    "QC note \u00b7 Reflection change"
+   ],
+   "short": "34",
+   "id": "beige-34-cullinan-g19-v1",
+   "group": "cullinan",
+   "kind": "video",
+   "dur": 4.29,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Side-on garage walk",
+   "tag": "Dreamina G16 \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 25",
+    "QC flag \u00b7 Exposure, setting and movement"
+   ],
+   "short": "25 !",
+   "id": "beige-25-g16-v1",
+   "group": "garage",
+   "kind": "video",
+   "dur": 6.21,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
   {
    "title": "Walk to the silver car",
    "meta": [
@@ -39,50 +538,6 @@
    "group": "doors",
    "kind": "video",
    "dur": 4.5,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Full outfit at the open door",
-   "meta": [
-    "Shot 03"
-   ],
-   "short": "03",
-   "id": "beige-03",
-   "group": "doors",
-   "kind": "video",
-   "dur": 5.0,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Shirt adjustment between the doors",
-   "meta": [
-    "Shot 06"
-   ],
-   "short": "06",
-   "id": "beige-06",
-   "group": "doors",
-   "kind": "video",
-   "dur": 4.5,
-   "audio": false,
-   "w": 1080,
-   "h": 1920
-  },
-  {
-   "title": "Bag by the boot",
-   "tag": "Version 1",
-   "tagAlt": false,
-   "meta": [
-    "Shot 09"
-   ],
-   "short": "09 V1",
-   "id": "beige-09-v1",
-   "group": "hatch",
-   "kind": "video",
-   "dur": 4.46,
    "audio": false,
    "w": 1080,
    "h": 1920
@@ -174,15 +629,37 @@
    "h": 1920
   },
   {
-   "title": "Venture bag on the bonnet",
+   "title": "Pair at the open Rover door",
+   "tag": "Dreamina G10 \u00b7 V1",
+   "tagAlt": true,
    "meta": [
-    "Shot 02"
+    "Shot 13",
+    "Archived black Rover",
+    "QC flag \u00b7 Colour"
    ],
-   "short": "02",
-   "id": "beige-02",
-   "group": "rover",
+   "short": "13 !",
+   "id": "beige-13-g10-v1",
+   "group": "archive",
    "kind": "video",
-   "dur": 5.0,
+   "dur": 4.25,
+   "audio": false,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "title": "Wide fit by the open Rover",
+   "tag": "Dreamina G10 \u00b7 V1",
+   "tagAlt": true,
+   "meta": [
+    "Shot 17",
+    "Archived black Rover",
+    "QC flag \u00b7 Colour"
+   ],
+   "short": "17 !",
+   "id": "beige-17-g10-v1",
+   "group": "archive",
+   "kind": "video",
+   "dur": 4.25,
    "audio": false,
    "w": 1080,
    "h": 1920
